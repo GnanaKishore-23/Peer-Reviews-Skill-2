@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  background:linear-gradient(90deg,aqua,purple,pink);
+  font-family: Arial, sans-serif;
+}
+
+.navBar {
+  background:linear-gradient(41deg,green,yellow);
+  padding: 12px;
+  color:black;
+  display: flex;
+  justify-content: space-between;
+
+}
+
+.navBar a {
+  color:black;
+  margin-left: 12px;
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  margin: 60px auto;
+  background:linear-gradient(90deg,silver,grey);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.card {
+  background:white;
+  color:black;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  color:black;
+}
+button{
+  background-color:aqua;
+  color:black;
+  border-radius:21px;
+}
+button:hover{
+  background-color:purple;
+}
+a{
+  background-color:aqua;
+  border-radius:21px;
+  border:solid black 2px;
+}
+
