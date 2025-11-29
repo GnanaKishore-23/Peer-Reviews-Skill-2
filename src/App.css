@@ -1,42 +1,187 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* App.css — modern, responsive, presentation-ready */
+
+/* ---------- Theme variables ---------- */
+:root{
+  --bg: #0f1724;               /* deep background */
+  --card: #0b1220;             /* card bg */
+  --muted: #9aa4b2;            /* secondary text */
+  --text: #e6eef8;             /* primary text */
+  --accent: #7c5cff;           /* primary accent */
+  --accent-2: #61dafb;         /* secondary accent (react blue) */
+  --glass: rgba(255,255,255,0.04);
+  --glass-2: rgba(255,255,255,0.02);
+  --radius: 12px;
+  --shadow: 0 8px 30px rgba(2,6,23,0.6);
+  --max-width: 1100px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* ---------- Global layout ---------- */
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; margin: 0; background: linear-gradient(180deg, var(--bg), #051025 120%); color: var(--text); }
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 2rem auto;
+  padding: 1.25rem;
+}
+
+/* ---------- Header / logo ---------- */
+.header {
+  display:flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.brand {
+  display:flex;
+  gap: .75rem;
+  align-items:center;
+}
 .logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+  height: 56px;
+  width: 56px;
+  padding: .5rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(124,92,255,0.14), rgba(97,218,251,0.06));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: transform .25s ease, filter .25s ease;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+.brand h1 { margin: 0; font-size: 1.125rem; letter-spacing: -0.01em; }
+.brand p { margin: 0; color: var(--muted); font-size: .85rem; }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
+/* logo hover + preserve reduced motion */
+.logo:hover { transform: translateY(-4px); filter: drop-shadow(0 8px 30px rgba(124,92,255,0.18)); }
+.logo.react:hover { filter: drop-shadow(0 8px 30px rgba(97,218,251,0.18)); }
+@keyframes logo-spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
 @media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+  .logo.spin { animation: logo-spin 20s linear infinite; transform-origin: center; }
 }
 
+/* ---------- Grid / sections ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 940px) {
+  .grid { grid-template-columns: 1fr; padding-bottom: 1rem; }
+}
+
+/* ---------- Card ---------- */
 .card {
-  padding: 2em;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--glass);
 }
 
-.read-the-docs {
-  color: #888;
+/* Nice title inside cards */
+.card h2 { margin: 0 0 .6rem 0; font-size: 1rem; }
+.card p.lead { margin: 0 0 1rem 0; color: var(--muted); font-size: .95rem; }
+
+/* ---------- Form controls ---------- */
+.input, textarea, select {
+  width: 100%;
+  padding: .7rem .85rem;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  color: var(--text);
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .12s ease;
+  font-size: .95rem;
+}
+.input:focus, textarea:focus, select:focus{
+  border-color: rgba(124,92,255,0.95);
+  box-shadow: 0 6px 18px rgba(124,92,255,0.08);
+  transform: translateY(-2px);
+}
+
+/* textarea */
+textarea { min-height: 110px; resize: vertical; }
+
+/* compact form row */
+.form-row { display:flex; gap: .6rem; align-items:center; }
+.form-row .input { flex: 1; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items:center;
+  gap:.6rem;
+  padding: .6rem .9rem;
+  background: linear-gradient(90deg, var(--accent), #5b49ff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(124,92,255,0.18);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  font-weight: 600;
+}
+.btn:active{ transform: translateY(1px) scale(.997); }
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: none;
+}
+
+/* small text button */
+.btn.sm { padding: .4rem .6rem; font-size: .9rem; border-radius: 8px; }
+
+/* ---------- Review sliders ---------- */
+.rubric-item { display:flex; align-items:center; gap: .8rem; margin-bottom: .75rem; }
+.rubric-item label { width: 180px; color: var(--muted); font-size: .95rem; }
+.rubric-item input[type="range"] { flex: 1; accent-color: var(--accent); }
+.score-badge {
+  min-width: 36px;
+  text-align:center;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: .35rem .5rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------- Comments / realtime panel ---------- */
+.comments {
+  display:flex;
+  flex-direction:column;
+  gap: .6rem;
+}
+.comment {
+  padding: .6rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  border: 1px solid var(--glass-2);
+}
+.comment .meta { font-size: .82rem; color: var(--muted); margin-bottom: .3rem; }
+
+/* ---------- Small utility ---------- */
+.muted { color: var(--muted); }
+.center { text-align:center; }
+
+/* ---------- Footer / small print ---------- */
+.footer {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align:center;
+}
+
+/* ---------- Accessibility touches ---------- */
+:focus { outline: 2px solid rgba(124,92,255,0.12); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .logo.spin, * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
